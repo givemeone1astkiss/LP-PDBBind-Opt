@@ -1,0 +1,75 @@
+project:
+  name: LP-PDBBind-Opt
+  version: 0.1.0
+  random_seed: 2026
+
+structure_source:
+  mode: pdbbind-v2020-r1
+  description: "PDBbind v2020.R1 reprocessed protein-ligand structures from local PDBbind+ files"
+
+paths:
+  lp_pdbbind_csv: data/raw/lp_pdbbind/LP_PDBBind.csv
+  pdbbind_r1_index_dir: data/raw/pdbbind_v2020_r1/index
+  pdbbind_r1_structure_dir: data/raw/pdbbind_v2020_r1/structures
+  output_dir: data/processed/LP-PDBBind-Opt
+  intermediate_dir: data/intermediate/LP-PDBBind-Opt
+
+metadata:
+  pdb_id_case: lower
+  split_mapping:
+    train: train
+    validation: val
+    valid: val
+    val: val
+    test: test
+
+filters:
+  clean_level: CL1
+  allow_covalent: false
+  require_small_molecule: true
+  min_ligand_heavy_atoms: 3
+  max_ligand_heavy_atoms: 100
+  allowed_ligand_elements: [H, B, C, N, O, F, P, S, Cl, Br, I]
+  require_connected_ligand_graph: true
+  require_valid_rdkit_sanitize: true
+
+protein:
+  keep_water: false
+  keep_hetero_atoms: false
+  keep_metals: false
+  atom_level: heavy
+
+pocket:
+  radius_angstrom: 10.0
+  mode: residue
+  use_ligand_heavy_atoms_only: true
+  min_pocket_atoms: 1
+
+ligand:
+  include_hydrogens: false
+  sanitize: true
+  kekulize: false
+  store_canonical_smiles: true
+
+coordinates:
+  unit: angstrom
+  center_mode: ligand_centroid
+  rotate: false
+
+export:
+  format: lmdb
+  map_size_gb: 64
+  compression: none
+  dtype_float: float32
+  dtype_int: int64
+
+runtime:
+  num_workers: 1
+  overwrite: false
+  fail_fast: false
+  log_level: INFO
+
+policy:
+  allow_downloads: false
+  allow_large_file_downloads: false
+  allow_upstream_data_redistribution: false
