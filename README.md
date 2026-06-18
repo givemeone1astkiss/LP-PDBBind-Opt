@@ -193,28 +193,8 @@ configuration and small metadata inputs.
 
 ## Related Projects And Citation
 
-This builder combines the LP-PDBBind split metadata with local PDBbind v2020.R1
-protein-ligand structures and follows the release boundary used by upstream PDBbind-Opt
-workflows.
-
-Related repositories:
-
-```text
-LP-PDBBind:
-https://github.com/THGLab/LP-PDBBind
-
-HiQBind / PDBBind-Opt workflow:
-https://github.com/THGLab/HiQBind
-```
-
-The HiQBind README requests citation of:
-
-```text
-Yingze Wang, Kunyang Sun, Jie Li, Xingyi Guan, Oufan Zhang, Dorian Bagni,
-Yang Zhang, Heather A. Carlson, and Teresa Head-Gordon. "A workflow to create
-a high-quality protein-ligand binding dataset for training, validation, and
-prediction tasks." Digital Discovery (2025). DOI: 10.1039/D4DD00357H.
-```
+This builder combines the [LP-PDBBind] (https://github.com/THGLab/LP-PDBBind) split metadata with local PDBbind v2020.R1
+protein-ligand structures.
 
 If using this builder or a dataset produced with it, cite the relevant upstream projects,
 PDBbind/PDBbind+, and any publication associated with the model or benchmark in which the
