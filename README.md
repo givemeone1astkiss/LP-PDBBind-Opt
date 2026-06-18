@@ -1,6 +1,6 @@
-# LP-PDBBind-Opt
+# LP-PDBBind-SBDD
 
-LP-PDBBind-Opt is a strict, reproducible benchmark builder for pocket-conditioned
+LP-PDBBind-SBDD is a strict, reproducible benchmark builder for pocket-conditioned
 structure-based drug design on PDBbind-derived protein-ligand complexes.
 
 This repository contains the code and protocol only. It does not publish PDBbind
@@ -10,7 +10,7 @@ license terms.
 
 ## Benchmark Definition
 
-The benchmark is the strict LP-PDBBind-Opt dataset:
+The benchmark is the strict LP-PDBBind-SBDD dataset:
 
 ```text
 LP-PDBBind split metadata
@@ -113,7 +113,7 @@ PYTHONPATH=src python -m lp_pdbbind_opt.cli build \
   --overwrite
 
 PYTHONPATH=src python -m lp_pdbbind_opt.cli validate-dataset \
-  --processed-dir data/processed/LP-PDBBind-Opt
+  --processed-dir data/processed/LP-PDBBind-SBDD
 ```
 
 The convenience script runs the same sequence:
@@ -127,7 +127,7 @@ bash scripts/build_benchmark.sh
 The processed dataset is written to:
 
 ```text
-data/processed/LP-PDBBind-Opt/
+data/processed/LP-PDBBind-SBDD/
 ```
 
 Expected files:
@@ -193,7 +193,7 @@ configuration and small metadata inputs.
 
 ## Related Projects And Citation
 
-This builder combines the [LP-PDBBind] (https://github.com/THGLab/LP-PDBBind) split metadata with local PDBbind v2020.R1
+This builder combines the [LP-PDBBind](https://github.com/THGLab/LP-PDBBind) split metadata with local PDBbind v2020.R1
 protein-ligand structures.
 
 If using this builder or a dataset produced with it, cite the relevant upstream projects,
